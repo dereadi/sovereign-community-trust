@@ -14,19 +14,23 @@ without that becoming a surveillance graph.
 
 ## What this is — and what it is NOT
 - **The cryptography is off-the-shelf, on purpose.** We are *not* inventing a cipher. The intended
-  primitives are studied, standardized ones: **W3C Decentralized Identifiers (DIDs) + Verifiable
-  Credentials**, and **hybrid / composite post-quantum certificates** (a classical key *and* a
-  post-quantum key, so breaking one algorithm doesn't break you). If we ever describe a novel crypto
-  element, treat it as a question to attack, never a claim to trust.
+  primitives are studied, standardized ones: **W3C Decentralized Identifiers (DIDs)** (including pairwise
+  DIDs), **Verifiable Credentials**, and **anonymous credentials** (Idemix / U-Prove / BBS, Privacy Pass,
+  group signatures with an opening authority) — which already do "prove you're allowed without revealing
+  who you are." Post-quantum, where it matters, via **hybrid / composite certificates**. If we ever
+  describe a novel crypto element, treat it as a question to attack, never a claim to trust.
 - **The open question is the *governance* layer, not the math.** Who attests whom? How does a community
   vouch for a stranger without a central authority and without doxxing its members? How does it stay
   *sovereign* — owned by the community, not a vendor? That's the part we think might be worth building,
   and the part we're least sure about.
 
 ## Honest prior art (please add to this)
-This is adjacent to a lot of existing work, and may overlap it more than we realize:
+This is adjacent to a lot of existing work, and overlaps it more than we first realized:
+- **Anonymous credentials** — the crypto for "prove you're allowed without revealing who": Chaum (1980s), Camenisch–Lysyanskaya / Idemix, U-Prove, BBS signatures (IETF CFRG, W3C VC), Privacy Pass, and group signatures with an opening authority for the "anonymous yet openable" case. *For the crypto layer, the answer to "does this exist" is largely yes — which is why our open question is governance, not math.*
 - **PGP / GnuPG web-of-trust** — the original relationship-attested trust model.
-- **SSI / Self-Sovereign Identity** and the **W3C DID / Verifiable Credentials** ecosystem.
+- **SSI / Self-Sovereign Identity** and the **W3C DID / Verifiable Credentials** ecosystem (pairwise DIDs for per-relationship unlinkability).
+- **Sybil resistance on social graphs** — SybilGuard, BrightID — and the exclusion problem they run into (a real but isolated person looks like a fake).
+- **Cautionary tale — Bridgefy:** a Bluetooth-mesh app for crowds/towers-down, broken by researchers, then broken *again* after adopting the Signal protocol ("Breaking Bridgefy, again: Adopting libsignal is not enough," USENIX Security '22). Established crypto, assembled wrong, still failed — in our exact test setting.
 - Keybase-style social-proof attestation; trust-over-IP; various decentralized-identity efforts.
 If what we're describing is already solved by one of these, the most useful thing you can do is tell us so.
 
