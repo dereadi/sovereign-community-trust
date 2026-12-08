@@ -75,4 +75,4 @@ A dense event (a stadium, a concert) is where we'd put the governance rules unde
 - Phone OSes sharply limit background phone-to-phone Bluetooth (iOS especially); a mesh that only runs with the app open is a smaller experiment than one that runs in your pocket.
 - Heavier ideas (collective sensing; pooling spare compute) are open research, flagged as such, not promises.
 
-A companion essay is forthcoming on ganuda.us.
+Companion essay: [Who Needs to Know](https://ganuda.us/blog/who-needs-to-know.html) (ganuda.us, Dec 7 2026).
