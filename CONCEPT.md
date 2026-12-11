@@ -34,7 +34,7 @@ signing; it does not by itself distribute the *evidence* for admission. Three sh
 | Authority | Power | Potential abuse |
 |---|---|---|
 | Admission | Grant membership | Favoritism |
-| Opening | Reveal a protected identity | Surveillance |
+| Opening | Reveal a protected identity | Surveillance. **Dec 11: we now propose no opening seat at all** (see corrections below) |
 | Appeal | Overturn a decision | Selective enforcement |
 | Revocation | Withdraw permission | Retaliation |
 | Recovery | Restore lost credentials | Impersonation |
@@ -76,3 +76,36 @@ A dense event (a stadium, a concert) is where we'd put the governance rules unde
 - Heavier ideas (collective sensing; pooling spare compute) are open research, flagged as such, not promises.
 
 Companion essay: [Who Needs to Know](https://ganuda.us/blog/who-needs-to-know.html) (ganuda.us, Dec 7 2026).
+
+## Corrections and what we've learned since (Dec 11 2026)
+
+Companion essay: [Prove You Belong, Not Who You Are](https://ganuda.us/blog/prove-you-belong-not-who-you-are.html).
+
+1. **Anonymity is the goal for participation**: voting, raising concerns, asking for help, appealing, showing up. The
+   physical handoff is the exception, and we say plainly that it isn't anonymous. (The first essay called anonymity
+   "the wrong goal"; for most of what a community does, that was wrong.)
+2. **Issuance.** Threshold issuance spreads *signing*; it does not hide members from whoever admits them. Nothing hides
+   *who* gets admitted: whoever admits you knows they did. *Blind issuance* adds something narrower. The people who
+   admitted you can't recognise your credential later, when you use it.
+3. **No opening authority.** We previously listed one as an available part. Outside research code it isn't, and we'd
+   rather not have one: a small operator holding a key can be compelled to hand it over. For the tool that doesn't come
+   back, a deposit scaled to the tool covers the loss without one.
+4. **Open problem: sanctions across loans.** A per-loan pseudonym hides a borrower from the *ledger*; the lender sees
+   their face. Escalating sanctions across loans means linking them. k-times anonymous authentication and
+   Rate-Limiting Nullifiers are related prior art, but not yet a design for counting unreturned tools without letting
+   lenders pool ordinary loan records to expose an honest borrower. Unsolved.
+5. **Measured, not just read.** Semaphore v4 (4.14.5 packages, 4.13.0 circuits) proved membership with one action per
+   scope **with no blockchain**, verified off-chain, in synthetic groups of 50, 300 and 1,000. All 33 checks passed:
+   duplicate votes, outsiders, tampered messages and removed members were rejected. A proof took about 90 ms on a server
+   (phones unmeasured); verifying took about 5 ms. Two lessons:
+   - **`verifyProof()` alone is not a membership check.** A proof for an invented group passes it. The application
+     must also check that the proof's root is the community's *current* group, or one in a short window of recent ones.
+   - **Proving fetches circuit files from a third-party host on first use.** A real deployment must ship and pin them.
+6. **Small groups leak.** In groups of 50–300, *whether* you took part, timing, address, device, writing style and rare
+   attributes can each identify you whatever the proof says. Proposed requirements: cover traffic (one message per
+   member per poll, with dummies for abstaining), a relay, one uniform client with no exceptions, templated input, no
+   address logs, and minimum-turnout release. Real anonymity at this size is unmeasured; we intend to measure it.
+7. **Architecture under discussion.** Phones hold the secret and make the proof. Named, community-vouched machines
+   verify, track used nullifiers, count and relay. Vouching makes a machine accountable, not private. Dividing what each
+   machine can learn (Oblivious HTTP, RFC 9458; Prio) is the open design question. Help wanted.
+

@@ -15,9 +15,10 @@ without that becoming a surveillance graph.
 ## What this is — and what it is NOT
 - **The cryptography is off-the-shelf, on purpose.** We are *not* inventing a cipher. The intended
   primitives are studied, standardized ones: **W3C Decentralized Identifiers (DIDs)** (including pairwise
-  DIDs), **Verifiable Credentials**, and **anonymous credentials** (Idemix / U-Prove / BBS, Privacy Pass,
-  group signatures with an opening authority) — which already do "prove you're allowed without revealing
-  who you are." Post-quantum, where it matters, via **hybrid / composite certificates**. If we ever
+  DIDs), **Verifiable Credentials**, **anonymous credentials** (Idemix / U-Prove / BBS, Privacy Pass) and
+  **anonymous group membership** (Semaphore) — which already do "prove you're allowed without revealing
+  who you are." (Dec 11: we no longer list group signatures with an opening authority as an available
+  part — see the corrections in `CONCEPT.md`.) Post-quantum, where it matters, via **hybrid / composite certificates**. If we ever
   describe a novel crypto element, treat it as a question to attack, never a claim to trust.
 - **The open question is the *governance* layer, not the math.** Who attests whom? How does a community
   vouch for a stranger without a central authority and without doxxing its members? How does it stay
@@ -26,7 +27,7 @@ without that becoming a surveillance graph.
 
 ## Honest prior art (please add to this)
 This is adjacent to a lot of existing work, and overlaps it more than we first realized:
-- **Anonymous credentials** — the crypto for "prove you're allowed without revealing who": Chaum (1980s), Camenisch–Lysyanskaya / Idemix and BBS signatures (IETF CFRG, W3C VC) — unlinkable repeat showings — and U-Prove (single-use tokens: a fresh one per showing), Privacy Pass, and group signatures with an opening authority for the "anonymous yet openable" case. *For the crypto layer, the answer to "does this exist" is largely yes — which is why our open question is governance, not math.*
+- **Anonymous credentials** — the crypto for "prove you're allowed without revealing who": Chaum (1980s), Camenisch–Lysyanskaya / Idemix and BBS signatures (IETF CFRG, W3C VC) — unlinkable repeat showings — and U-Prove (single-use tokens: a fresh one per showing), Privacy Pass, and group signatures with an opening authority for the "anonymous yet openable" case (research-grade libraries only, and a design we now avoid — see `CONCEPT.md`). *For the crypto layer, the answer to "does this exist" is largely yes — which is why our open question is governance, not math.*
 - **Where it has actually run:** Zuzalu's **Zupass** (Semaphore ZK membership proofs, a 2023 pop-up community); **Signal private groups** (anonymous credentials, Chase–Perrin–Zaverucha, CCS 2020); **Yivi** (formerly IRMA, Idemix-based, in production in the Netherlands). Pop-up, vendor-run, or foundation-run — our question is the *standing* community, in year two.
 - **Issuance, not just showing:** anonymous credentials hide the *showing*; the issuer still sees the vouches at admission. **Coconut** (Sonnino et al., NDSS 2019) spreads issuance across several authorities (threshold issuance) — the nearest prior work to "the community vouches." When issuer = verifier (one library), **keyed-verification anonymous credentials** (Chase–Meiklejohn–Zaverucha, CCS 2014) are simpler and cheaper; Signal builds on them.
 - **Community governance of commons:** Elinor Ostrom, *Governing the Commons* (1990) — the conditions under which community rules survive.
